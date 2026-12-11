@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        extras: ["dev", "hf,dev"]  # stdlib-only core, then the real Transformers CPU path
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - if: contains(matrix.extras, 'hf')
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[${{ matrix.extras }}]"
+      - run: pytest -q
+      - if: contains(matrix.extras, 'hf')
+        run: cpl all --model sshleifer/tiny-gpt2 --engines hf,vllm,sglang --concurrency 1,4 --max-new 8

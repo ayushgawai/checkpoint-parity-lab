@@ -1,0 +1,12 @@
+{"prompt": "The capital of France is", "max_tokens": 16}
+{"prompt": "def fibonacci(n):", "max_tokens": 24}
+{"prompt": "Once upon a time, in a small village,", "max_tokens": 24}
+{"prompt": "Translate to German: good morning", "max_tokens": 12}
+{"messages": [{"role": "system", "content": "You are concise."}, {"role": "user", "content": "What is 2+2?"}], "max_tokens": 16}
+{"messages": [{"role": "user", "content": "Name three primary colors."}], "max_tokens": 20}
+{"messages": [{"role": "user", "content": "Write a haiku about the sea."}], "max_tokens": 24}
+{"messages": [{"role": "user", "content": "Summarize: the cat sat on the mat."}, {"role": "assistant", "content": "A cat sat."}, {"role": "user", "content": "Shorter."}], "max_tokens": 12}
+{"prompt": "SELECT name FROM users WHERE", "max_tokens": 16}
+{"messages": [{"role": "user", "content": "Explain recursion in one sentence."}], "max_tokens": 24}
+{"prompt": "1, 1, 2, 3, 5, 8,", "max_tokens": 12}
+{"messages": [{"role": "user", "content": "Is water wet? Answer yes or no."}], "max_tokens": 8}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "checkpoint-parity-lab"
+version = "0.1.0"
+description = "Custom LLM checkpoint bring-up parity checks and serving sweep for vLLM / SGLang vs a Transformers reference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ayush Gawai" }]
+dependencies = []  # core (toy backend, checks, sweep, report) is stdlib-only
+
+[project.optional-dependencies]
+hf = ["torch>=2.1", "transformers>=4.40", "peft>=0.10"]
+vllm = ["vllm>=0.6"]
+sglang = ["sglang[all]>=0.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cpl = "checkpoint_parity_lab.cli:main"
+
+[tool.setuptools]
+packages = ["checkpoint_parity_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
